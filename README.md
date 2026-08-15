@@ -23,7 +23,7 @@ MovieVerse is a movie ticket booking system where users can:
 The primary engineering challenge of the project is ensuring that **two users cannot successfully book the same seat for the same show**, even when booking requests arrive concurrently.
 
 
-🏗️ Architecture
+##🏗️ Architecture
 
 MovieVerse follows a layered backend architecture:
                     Client
