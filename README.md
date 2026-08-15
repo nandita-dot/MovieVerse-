@@ -26,6 +26,7 @@ The primary engineering challenge of the project is ensuring that **two users ca
 ##🏗️ Architecture
 
 MovieVerse follows a layered backend architecture:
+                    
                     Client
                       │
                       ▼
