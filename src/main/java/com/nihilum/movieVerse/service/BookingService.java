@@ -59,7 +59,8 @@ public class BookingService {
 
     @Transactional
     public Booking createBooking(BookingRequest request) {
-        //1. Create User
+
+        // 1. Find user
         User user = userRepository.findById(request.getUserId())
                 .orElseThrow(() ->
                         new RuntimeException("User not found"));
@@ -69,50 +70,68 @@ public class BookingService {
                 .orElseThrow(() ->
                         new RuntimeException("Show not found"));
 
-        // 3. Validate seat selection
         List<Long> seatIds = request.getSeatIds();
 
-        if (seatIds == null || seatIds.isEmpty()) {
-            throw new RuntimeException("No seats selected");
+        // 3. Validate duplicate seats
+        if (seatIds.size() !=
+                seatIds.stream().distinct().count()) {
+
+            throw new RuntimeException(
+                    "Duplicate seat IDs in request");
         }
 
-        // 4. Check availability
-        for (Long seatId : seatIds) {
-            if (bookingSeatRepository
-                    .existsByShowIdAndSeatId(
-                            show.getId(),
-                            seatId)) {
+        // 4. Find seats
+        List<Seat> seats =
+                seatRepository.findAllById(seatIds);
+
+        if (seats.size() != seatIds.size()) {
+            throw new RuntimeException(
+                    "One or more seats do not exist");
+        }
+
+        // 5. Validate theatre
+        for (Seat seat : seats) {
+
+            if (!seat.getTheatre().getId()
+                    .equals(show.getTheatre().getId())) {
 
                 throw new RuntimeException(
-                        "Seat " + seatId + " is already booked"
-                );
+                        "Seat " + seat.getSeatNumber()
+                                + " does not belong to this theatre");
             }
         }
 
-        // 5. Create booking
+        // 6. Check availability
+        for (Seat seat : seats) {
+
+            if (bookingSeatRepository
+                    .existsByShowIdAndSeatId(
+                            show.getId(),
+                            seat.getId())) {
+
+                throw new RuntimeException(
+                        "Seat " + seat.getSeatNumber()
+                                + " is already booked");
+            }
+        }
+
+        // 7. Create booking
         Booking booking = new Booking();
 
         booking.setUser(user);
         booking.setShow(show);
+        booking.setTotalAmount(
+                show.getPrice() * seats.size());
         booking.setStatus("CONFIRMED");
         booking.setCreatedAt(LocalDateTime.now());
 
-        double totalAmount =
-                show.getPrice() * seatIds.size();
-
-        booking.setTotalAmount(totalAmount);
-
         booking = bookingRepository.save(booking);
 
-        // 6. Create BookingSeat records
-        for (Long seatId : seatIds) {
+        // 8. Create booking-seat records
+        for (Seat seat : seats) {
 
-            Seat seat = seatRepository.findById(seatId)
-                    .orElseThrow(() ->
-                            new RuntimeException(
-                                    "Seat not found"));
-
-            BookingSeat bookingSeat = new BookingSeat();
+            BookingSeat bookingSeat =
+                    new BookingSeat();
 
             bookingSeat.setBooking(booking);
             bookingSeat.setShow(show);
@@ -122,7 +141,6 @@ public class BookingService {
             bookingSeatRepository.save(bookingSeat);
         }
 
-        // 7. Return booking
         return booking;
     }
 }

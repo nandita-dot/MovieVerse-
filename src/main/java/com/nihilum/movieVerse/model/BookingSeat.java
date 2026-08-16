@@ -5,16 +5,18 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "booking_seats",
+@Table(
+        name = "booking_seat",
         uniqueConstraints = {
-        @UniqueConstraint(
-                name = "uk_show_seat",
-                columnNames = {"show_id", "seat_id"})
-        })
+                @UniqueConstraint(
+                        name = "uk_show_seat",
+                        columnNames = {"show_id", "seat_id"}
+                )
+        }
+)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

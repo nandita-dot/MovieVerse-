@@ -1,5 +1,6 @@
 package com.nihilum.movieVerse.controller;
 
+import com.nihilum.movieVerse.dto.BookingRequest;
 import com.nihilum.movieVerse.model.Booking;
 import com.nihilum.movieVerse.service.BookingService;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ public class BookingController {
     }
 
     @PostMapping
-    public Booking createBooking(@RequestBody Booking booking) {
+    public Booking createBooking(@RequestBody BookingRequest booking) {
         return bookingService.createBooking(booking);
     }
 
