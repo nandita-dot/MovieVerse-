@@ -1,0 +1,31 @@
+services:
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: movieverse
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: nandita
+      MYSQL_PASSWORD: 123456789
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "8080:8081"
+    environment:
+      DB_HOST: mysql
+      DB_USERNAME: nandita
+      DB_PASSWORD: 123456789
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
