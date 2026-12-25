@@ -26,4 +26,18 @@ The primary engineering challenge of the project is ensuring that **two users ca
 ##🏗️ Architecture
 
 MovieVerse follows a layered backend architecture:
+
   [![Architecture diagram of nandita-dot/movieverse-](https://gitdiagram.com/nandita-dot/movieverse-/diagram.png)](https://gitdiagram.com/nandita-dot/movieverse-?utm_source=readme&utm_medium=picture)
+
+  Logical ER Diagram:
+
+    User (1) ───────────────< (N) Booking (N) >─────────────── (1) Show
+                                   ▲                              ▲ │
+                                   │ (1)                          │ │ (N)
+                                   │                              │ ▼
+                                  (N)                             │ Movie (1)
+                              BookingSeat ────────────────────────┘
+                                  (N)                     (1)
+                                   │
+                                   ▼ (1)
+                                 Seat (N) >─────────────── (1) Theatre (1) <─── (N) Show
