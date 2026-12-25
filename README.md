@@ -26,25 +26,4 @@ The primary engineering challenge of the project is ensuring that **two users ca
 ##🏗️ Architecture
 
 MovieVerse follows a layered backend architecture:
-                    
-                    Client
-                      │
-                      ▼
-              ┌───────────────┐
-              │   Controller  │
-              └───────┬───────┘
-                      │
-                      ▼
-              ┌───────────────┐
-              │    Service    │
-              └───────┬───────┘
-                      │
-                      ▼
-              ┌───────────────┐
-              │   Repository  │
-              └───────┬───────┘
-                      │
-                      ▼
-              ┌───────────────┐
-              │    MySQL      │
-              └───────────────┘
+  [![Architecture diagram of nandita-dot/movieverse-](https://gitdiagram.com/nandita-dot/movieverse-/diagram.png)](https://gitdiagram.com/nandita-dot/movieverse-?utm_source=readme&utm_medium=picture)
